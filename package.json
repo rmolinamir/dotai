@@ -12,6 +12,6 @@
     "skills:validate": "node scripts/validate-skills.mjs"
   },
   "devDependencies": {
-    "skills": "1.9.1"
+    "skills": "1.10.1"
   }
 }
