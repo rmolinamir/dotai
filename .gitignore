@@ -16,6 +16,8 @@
 # Shared sources of truth for all AI tools.
 !/skills/
 !/commands/
+# Claude Code syncs account-specific skills from claude.ai here through ~/.claude/skills.
+/skills/synced/
 
 # Let the skills CLI use the shared source directory.
 !/.agents/
@@ -53,6 +55,9 @@
 !/.config/opencode/plugins/
 !/.config/opencode/plugin/
 !/.config/opencode/themes/
+# Orca writes and updates its own OpenCode status plugins on each machine.
+/.config/opencode/plugins/orca-opencode-status.js
+/.config/opencode/plugins/orca-opencode-status-tui/
 
 # Only portable Claude configuration belongs in this repository.
 /.claude/*
