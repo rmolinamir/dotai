@@ -49,6 +49,18 @@
       "skillPath": "skills/productivity/grilling/SKILL.md",
       "computedHash": "e40cc1d348f6d935e28f1e24474302d7368f0a400429271a43b35fe154891dc5"
     },
+    "orca-cli": {
+      "source": "stablyai/orca",
+      "sourceType": "github",
+      "skillPath": "skills/orca-cli/SKILL.md",
+      "computedHash": "3eb02e02004169155b0e7f6b57c8c09c79427fc19a2eb37220ef6e1b9f3ff81c"
+    },
+    "orchestration": {
+      "source": "stablyai/orca",
+      "sourceType": "github",
+      "skillPath": "skills/orchestration/SKILL.md",
+      "computedHash": "bc20668ce7a7898bba95927840711d408836b30825da959c1155d5d547bbc9ca"
+    },
     "tdd": {
       "source": "mattpocock/skills",
       "sourceType": "github",
