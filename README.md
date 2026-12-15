@@ -123,6 +123,12 @@ so review the resulting skill and lockfile diff before committing.
 | `codebase-design`, `grill-me`, `grilling`, `tdd` | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | `homelab-navigate`, `homelab-operate`, `homelab-add-repository` | Authored here for [atomly/homelab](https://github.com/atomly/homelab) |
 | `gitops-knowledge`, `gitops-repo-audit`, `gitops-cluster-debug` | Official [Flux project skills](https://github.com/fluxcd/agent-skills) |
+| `orca-cli`, `orchestration` | Official [Orca skills](https://github.com/stablyai/orca) |
+
+The Orca skills are discovery stubs that load version-matched guides from the
+running Orca CLI. Install Orca separately on the machine where agents execute
+(`orca-ide` on Linux outside Orca-managed terminals). These skills do not install
+or configure the server. Upstream license text is in `licenses/stablyai-orca.txt`.
 
 The homelab repository installs the three homelab skills from this repository and
 tracks them in its own `skills-lock.json`. Make shared homelab skill changes here,
