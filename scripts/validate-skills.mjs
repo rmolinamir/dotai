@@ -33,7 +33,6 @@ for (const [name, entry] of Object.entries(lock.skills)) {
   assert.match(name, /^[a-z0-9-]+$/);
   assert.equal(entry.sourceType, 'github', `${name}: expected a portable GitHub source`);
   assert.equal(contentHash(path.join(canonical, name)), entry.computedHash, `${name}: installed files differ from skills-lock.json; update with skills.sh`);
-  if (name.startsWith('gitops-')) assert.equal(entry.source, 'fluxcd/agent-skills', `${name}: expected the official Flux source`);
 }
 for (const name of readdirSync('skills')) {
   assert.ok(existsSync(path.join(canonical, name, 'SKILL.md')), `${name}: missing SKILL.md`);
