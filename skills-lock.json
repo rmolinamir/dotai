@@ -19,24 +19,6 @@
       "skillPath": "skills/find-skills/SKILL.md",
       "computedHash": "913b9d37d0d54047dd65222bb8c67b2bf04e3cb87dcad1729068d7a8b2c8c396"
     },
-    "gitops-cluster-debug": {
-      "source": "fluxcd/agent-skills",
-      "sourceType": "github",
-      "skillPath": "skills/gitops-cluster-debug/SKILL.md",
-      "computedHash": "bdcce9f5221cca6aee9d7ebab55b93fa18948d5061c638577115c3c2f223f743"
-    },
-    "gitops-knowledge": {
-      "source": "fluxcd/agent-skills",
-      "sourceType": "github",
-      "skillPath": "skills/gitops-knowledge/SKILL.md",
-      "computedHash": "d9e344083ffbdeea82ce04fa71680ae7306a1bbbff139bc3d8a6a76b08654423"
-    },
-    "gitops-repo-audit": {
-      "source": "fluxcd/agent-skills",
-      "sourceType": "github",
-      "skillPath": "skills/gitops-repo-audit/SKILL.md",
-      "computedHash": "2cb61ce65dbdd966b5e6037060adfc5deadb6d8b540bea511eee72400afcb49c"
-    },
     "grill-me": {
       "source": "mattpocock/skills",
       "sourceType": "github",

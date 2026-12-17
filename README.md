@@ -121,8 +121,6 @@ so review the resulting skill and lockfile diff before committing.
 | `find-skills` | [vercel-labs/skills](https://github.com/vercel-labs/skills) |
 | `asd-ste100` | [danyuchn/asd-ste100-skill](https://github.com/danyuchn/asd-ste100-skill) |
 | `codebase-design`, `grill-me`, `grilling`, `tdd` | [mattpocock/skills](https://github.com/mattpocock/skills) |
-| `homelab-navigate`, `homelab-operate`, `homelab-add-repository` | Authored here for [atomly/homelab](https://github.com/atomly/homelab) |
-| `gitops-knowledge`, `gitops-repo-audit`, `gitops-cluster-debug` | Official [Flux project skills](https://github.com/fluxcd/agent-skills) |
 | `orca-cli`, `orchestration` | Official [Orca skills](https://github.com/stablyai/orca) |
 
 The Orca skills are discovery stubs that load version-matched guides from the
@@ -130,20 +128,9 @@ running Orca CLI. Install Orca separately on the machine where agents execute
 (`orca-ide` on Linux outside Orca-managed terminals). These skills do not install
 or configure the server. Upstream license text is in `licenses/stablyai-orca.txt`.
 
-The homelab repository installs the three homelab skills from this repository and
-tracks them in its own `skills-lock.json`. Make shared homelab skill changes here,
-then update homelab's installed copies through the Skills CLI.
-
-The Flux skills require Flux 2.10+; schema validation additionally needs
-`flux-schema`, and live debugging needs `flux-operator-mcp` 0.60+. Installing the
-skills does not install those executables or configure an MCP server. It also does
-not authorize replacing the homelab's existing bootstrap installation with Flux
-Operator. Upstream license text is in `licenses/fluxcd-agent-skills.txt`.
-
-No official ARC skill was found in GitHub's Actions Runner Controller repository
-or GitHub-owned skill search on 2026-11-04. Do not label a community ARC skill as
-official. Use [GitHub's ARC documentation](https://docs.github.com/en/actions/concepts/runners/actions-runner-controller)
-and the local homelab operating skill until an official skill is available.
+Skills for Atomly's self-hosted CI runners and Flux live in the private
+[atomly/development-ci](https://github.com/atomly/development-ci) repository as a
+project-local `development-ci` skill. They are not installed here.
 
 Commit skill changes together with `skills-lock.json`. The old
 `.agents/.skill-lock.json` is retained only for compatibility with existing home
