@@ -139,8 +139,11 @@ Its six existing entries were migrated using their installed contents, without
 updating those skill files. Authored skills do not list this repository as their
 own upstream in the project lockfile.
 
-The CLI remains pinned to version 1.7.4 in `package-lock.json`. In that release,
-`skills check` is an alias for the updater, not a read-only check.
+The CLI is pinned in `package-lock.json` (1.10.1 at the time of writing). Since
+1.10 it writes version 2 lockfiles, which also pin each skill's upstream commit and
+use a different content hash. `scripts/validate-skills.mjs` checks version 2 with
+the CLI's own hash function and still accepts the current version 1 lockfile until
+the next `npm run skills:update` migrates it.
 
 ## Commands and prompts
 

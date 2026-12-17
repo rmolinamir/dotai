@@ -10,8 +10,9 @@ for (const dir of ['.agents/skills', '.claude/skills']) {
   assert.equal(realpathSync(dir), canonical, `${dir} must resolve to skills/`);
 }
 
-// Same content-hash format as the pinned Skills CLI project lockfile.
-function contentHash(base) {
+// Hash used by version 1 lockfiles (Skills CLI 1.7.x). Kept until the next
+// `npm run skills:update` rewrites skills-lock.json as version 2.
+function legacyContentHash(base) {
   const files = [];
   function collect(dir) {
     for (const entry of readdirSync(dir, { withFileTypes: true })) {
@@ -27,12 +28,18 @@ function contentHash(base) {
   return hash.digest('hex');
 }
 
+// Version 2 lockfiles use the pinned Skills CLI's own hash, so the check cannot
+// drift from the CLI. If an upgrade moves this function, validation fails.
+const { computeSkillFolderHash } = await import('../node_modules/skills/dist/_chunks/list-state.mjs');
+assert.equal(typeof computeSkillFolderHash, 'function', 'Skills CLI no longer exports computeSkillFolderHash; update this validator');
+
 const lock = JSON.parse(readFileSync('skills-lock.json', 'utf8'));
-assert.equal(lock.version, 1);
+assert.ok([1, 2].includes(lock.version), `skills-lock.json: unsupported version ${lock.version}`);
+const contentHash = lock.version === 1 ? legacyContentHash : computeSkillFolderHash;
 for (const [name, entry] of Object.entries(lock.skills)) {
   assert.match(name, /^[a-z0-9-]+$/);
   assert.equal(entry.sourceType, 'github', `${name}: expected a portable GitHub source`);
-  assert.equal(contentHash(path.join(canonical, name)), entry.computedHash, `${name}: installed files differ from skills-lock.json; update with skills.sh`);
+  assert.equal(await contentHash(path.join(canonical, name)), entry.computedHash, `${name}: installed files differ from skills-lock.json; update with skills.sh`);
 }
 for (const name of readdirSync('skills')) {
   assert.ok(existsSync(path.join(canonical, name, 'SKILL.md')), `${name}: missing SKILL.md`);
