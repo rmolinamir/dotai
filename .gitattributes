@@ -1,0 +1,3 @@
+# Remove machine-local, automatically written keys when staging.
+# The filter is defined in scripts/git-filters.gitconfig.
+.claude/settings.json filter=strip-local-settings
