@@ -120,7 +120,7 @@ so review the resulting skill and lockfile diff before committing.
 | --- | --- |
 | `find-skills` | [vercel-labs/skills](https://github.com/vercel-labs/skills) |
 | `asd-ste100` | [danyuchn/asd-ste100-skill](https://github.com/danyuchn/asd-ste100-skill) |
-| `codebase-design`, `grill-me`, `grilling`, `tdd` | [mattpocock/skills](https://github.com/mattpocock/skills) |
+| `codebase-design`, `grilling`, `tdd` | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | `orca-cli`, `orchestration` | Official [Orca skills](https://github.com/stablyai/orca) |
 
 The Orca skills are discovery stubs that load version-matched guides from the
