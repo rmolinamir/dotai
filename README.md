@@ -88,12 +88,38 @@ the checkout's local git config. Its filters remove machine-local, automatically
 written values before staging; your working copy keeps them. `.gitattributes`
 maps files to filters. The filters require `jq`.
 
-The filter saves those values in `.git/local-settings/` and adds them back when a
-pull or checkout rewrites the file. If git shows a filtered file as modified but
-`git diff` is empty, run `git add <file>`. It stages nothing and lets git see the
-file as unchanged again.
-
 Run `npm run setup` again in any checkout where you skipped `npm ci`.
+
+#### How the filter keeps local values
+
+`scripts/local-settings-filter.sh` lists the local keys and has two modes:
+
+- `clean` runs when git reads the file (`git add`, and `git status` or `git diff`
+  after a change). It saves the local keys in `.git/local-settings/` and gives
+  git the file without them, so commits contain only shared keys.
+- `smudge` runs when git writes the file (pull, checkout, branch switch). It
+  adds the saved local keys to the incoming version.
+
+`smudge` needs the saved copy because git deletes the old file before it runs
+the filter.
+
+#### Known issue: stale saved values
+
+The saved copy is only as recent as the last `clean`. When a tool such as Orca
+rewrites the file and its size changes, git marks the file as modified without
+running `clean`, so the saved copy is out of date. You will see:
+
+- `git status` lists the file as modified, but `git diff` is empty.
+- A pull or checkout that changes the file stops with "Your local changes to the
+  following files would be overwritten".
+
+Git does not lose data in this case. To fix it, run `git add <file>`. It stages
+nothing, but it runs `clean`, which updates the saved copy. Then retry the pull
+or checkout.
+
+Git attributes have no simpler option. `merge` drivers run only on three-way
+merges, not on fast-forward pulls or checkouts. If this becomes a problem, stop
+tracking the file instead.
 
 ## Shared instructions
 
