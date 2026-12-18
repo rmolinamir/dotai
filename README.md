@@ -81,6 +81,21 @@ checkout with the project-local commands below; no home-directory CLI state or
 Restart the apps after changing instructions, skills, or commands. To get later
 updates, pull the checkout. Existing directory links expose the updated contents.
 
+### Local Claude hooks
+
+Tools such as Orca add machine-specific `hooks` to `.claude/settings.json`. A git
+filter removes that key when the file is staged, so only portable settings are
+committed. The hooks stay in your working copy. Set up the filter once per
+checkout (requires `jq`):
+
+```bash
+git config filter.strip-claude-hooks.clean "jq 'del(.hooks)'"
+git config filter.strip-claude-hooks.smudge cat
+git config filter.strip-claude-hooks.required true
+```
+
+Without this setup, git commits the file as-is, hooks included.
+
 ## Shared instructions
 
 `AGENTS.md` asks agents to speak in plain English, explain code through short
