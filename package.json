@@ -4,8 +4,6 @@
   "private": true,
   "description": "Shared AI tool configuration, skills, and commands.",
   "scripts": {
-    "setup": "git config --local --replace-all --fixed-value include.path ../scripts/git-filters.gitconfig ../scripts/git-filters.gitconfig",
-    "prepare": "npm run setup",
     "skills": "skills",
     "skills:add": "skills add --agent codex claude-code opencode --yes",
     "skills:update": "skills update --project --yes",

@@ -81,15 +81,6 @@ checkout with the project-local commands below; no home-directory CLI state or
 Restart the apps after changing instructions, skills, or commands. To get later
 updates, pull the checkout. Existing directory links expose the updated contents.
 
-### Git filters
-
-`npm ci` also runs `npm run setup`, which adds `scripts/git-filters.gitconfig` to
-the checkout's local git config. Its filters remove machine-local, automatically
-written values before staging; your working copy keeps them. `.gitattributes`
-maps files to filters. The filters require `jq`.
-
-Run `npm run setup` again in any checkout where you skipped `npm ci`.
-
 ## Shared instructions
 
 `AGENTS.md` asks agents to speak in plain English, explain code through short
