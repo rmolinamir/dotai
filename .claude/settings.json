@@ -4,6 +4,5 @@
     "pr": "",
     "sessionUrl": false
   },
-  "theme": "auto",
-  "skipDangerousModePermissionPrompt": true
+  "theme": "auto"
 }

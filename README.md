@@ -85,11 +85,12 @@ updates, pull the checkout. Existing directory links expose the updated contents
 
 Tools such as Orca add machine-specific `hooks` to `.claude/settings.json`. A git
 filter removes that key when the file is staged, so only portable settings are
-committed. The hooks stay in your working copy. Set up the filter once per
-checkout (requires `jq`):
+committed. It also removes `skipDangerousModePermissionPrompt`, so each machine
+keeps its own bypass-mode warning choice. Both keys stay in your working copy.
+Set up the filter once per checkout (requires `jq`):
 
 ```bash
-git config filter.strip-claude-hooks.clean "jq 'del(.hooks)'"
+git config filter.strip-claude-hooks.clean "jq 'del(.hooks, .skipDangerousModePermissionPrompt)'"
 git config filter.strip-claude-hooks.smudge cat
 git config filter.strip-claude-hooks.required true
 ```
