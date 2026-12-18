@@ -1,4 +1,3 @@
-# Strip machine-local hooks (Orca writes them) and the bypass-mode warning opt-out
-# from Claude settings when staging.
-# Setup: see "Local Claude hooks" in README.md.
+# Strip machine-local, automatically written keys from Claude settings when staging.
+# The filter command lists the keys. Setup: see "Local Claude hooks" in README.md.
 .claude/settings.json filter=strip-claude-hooks
