@@ -88,6 +88,11 @@ the checkout's local git config. Its filters remove machine-local, automatically
 written values before staging; your working copy keeps them. `.gitattributes`
 maps files to filters. The filters require `jq`.
 
+The filter saves those values in `.git/local-settings/` and adds them back when a
+pull or checkout rewrites the file. If git shows a filtered file as modified but
+`git diff` is empty, run `git add <file>`. It stages nothing and lets git see the
+file as unchanged again.
+
 Run `npm run setup` again in any checkout where you skipped `npm ci`.
 
 ## Shared instructions

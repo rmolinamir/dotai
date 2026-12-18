@@ -1,8 +1,9 @@
 # Git filters for this repository. `npm run setup` (run by `npm ci`) includes
 # this file in the checkout's local git config.
 
-# Remove machine-local, automatically written keys before staging.
+# Keep machine-local, automatically written keys out of commits, and keep them
+# in the working copy when git rewrites the file. Keys: scripts/local-settings-filter.sh
 [filter "strip-local-settings"]
-	clean = jq 'del(.hooks, .skipDangerousModePermissionPrompt)'
-	smudge = cat
+	clean = sh scripts/local-settings-filter.sh clean %f
+	smudge = sh scripts/local-settings-filter.sh smudge %f
 	required = true
