@@ -1,47 +1,54 @@
 {
-  "version": 1,
   "skills": {
     "asd-ste100": {
-      "source": "danyuchn/asd-ste100-skill",
-      "sourceType": "github",
+      "commit": "d0840dcf1696a499e86b80a1f49af674b53f419c",
+      "computedHash": "945a3f43f9e7b768a6679d10769ec49164251d4558e277d6945341bdfb9c455b",
       "skillPath": "SKILL.md",
-      "computedHash": "aafb20c6772e0aaabc67d36feb8b9c43f14fd206628b4ad9cd2ebe5e55726bf7"
+      "source": "danyuchn/asd-ste100-skill",
+      "sourceType": "github"
     },
     "codebase-design": {
-      "source": "mattpocock/skills",
-      "sourceType": "github",
+      "commit": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+      "computedHash": "d40f025dc1b0f2020663260f38f2bcb8d6ed3523afb11e5fda624b01238677e8",
       "skillPath": "skills/engineering/codebase-design/SKILL.md",
-      "computedHash": "aa11a96c08451f4ff86052d5da94004a8c97bb4ea41b2ac8a4300c189f66c89c"
+      "source": "mattpocock/skills",
+      "sourceType": "github"
     },
     "find-skills": {
-      "source": "vercel-labs/skills",
-      "sourceType": "github",
+      "commit": "fbf1a44bbc4ba991ba6efdba08580f82dbbb8c75",
+      "computedHash": "086d3f24dca49df6242c5f2d432acebbea2bb20e0a3078df6f03edd02347698d",
       "skillPath": "skills/find-skills/SKILL.md",
-      "computedHash": "913b9d37d0d54047dd65222bb8c67b2bf04e3cb87dcad1729068d7a8b2c8c396"
+      "source": "vercel-labs/skills",
+      "sourceType": "github"
     },
     "grilling": {
-      "source": "mattpocock/skills",
-      "sourceType": "github",
+      "commit": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+      "computedHash": "d5a97de4772ce8bd340be2870235fe94a0c97ec19cfb33f1d9459d59a9dbbd40",
       "skillPath": "skills/productivity/grilling/SKILL.md",
-      "computedHash": "e40cc1d348f6d935e28f1e24474302d7368f0a400429271a43b35fe154891dc5"
+      "source": "mattpocock/skills",
+      "sourceType": "github"
     },
     "orca-cli": {
-      "source": "stablyai/orca",
-      "sourceType": "github",
+      "commit": "55c3b137a696818968d7df2cd4e86d097d55ec45",
+      "computedHash": "7d309629c4fa9b197342f242eb590b80ab6ac9e3f1fd41baf922eab2881664f3",
       "skillPath": "skills/orca-cli/SKILL.md",
-      "computedHash": "3eb02e02004169155b0e7f6b57c8c09c79427fc19a2eb37220ef6e1b9f3ff81c"
+      "source": "stablyai/orca",
+      "sourceType": "github"
     },
     "orchestration": {
-      "source": "stablyai/orca",
-      "sourceType": "github",
+      "commit": "55c3b137a696818968d7df2cd4e86d097d55ec45",
+      "computedHash": "335a41b8a238ba587e3129d7755bc9c324b4e9240bfebbac2beaa7823c2a72a7",
       "skillPath": "skills/orchestration/SKILL.md",
-      "computedHash": "bc20668ce7a7898bba95927840711d408836b30825da959c1155d5d547bbc9ca"
+      "source": "stablyai/orca",
+      "sourceType": "github"
     },
     "tdd": {
-      "source": "mattpocock/skills",
-      "sourceType": "github",
+      "commit": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+      "computedHash": "bffd3030bb0bf970d839dbff3e643492a45932d2a33e61edc8f193f4f69159a1",
       "skillPath": "skills/engineering/tdd/SKILL.md",
-      "computedHash": "daf55026f456af104a72fa43247f7bcec89e5127316dc5b1b8d675d6a9d8ce94"
+      "source": "mattpocock/skills",
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }
