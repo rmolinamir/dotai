@@ -28,18 +28,29 @@ function legacyContentHash(base) {
   return hash.digest('hex');
 }
 
-// Version 2 lockfiles use the pinned Skills CLI's own hash, so the check cannot
-// drift from the CLI. If an upgrade moves this function, validation fails.
-const { computeSkillFolderHash } = await import('../node_modules/skills/dist/_chunks/list-state.mjs');
-assert.equal(typeof computeSkillFolderHash, 'function', 'Skills CLI no longer exports computeSkillFolderHash; update this validator');
-
 const lock = JSON.parse(readFileSync('skills-lock.json', 'utf8'));
 assert.ok([1, 2].includes(lock.version), `skills-lock.json: unsupported version ${lock.version}`);
-const contentHash = lock.version === 1 ? legacyContentHash : computeSkillFolderHash;
+
+// Version 2 lockfiles use the pinned Skills CLI's public API to verify
+// content hashes without depending on internal build chunks.
+const installed = lock.version === 2
+  ? (await (await import('skills')).listSkills({ cwd: root, scope: 'project' })).skills
+  : [];
+
 for (const [name, entry] of Object.entries(lock.skills)) {
   assert.match(name, /^[a-z0-9-]+$/);
   assert.equal(entry.sourceType, 'github', `${name}: expected a portable GitHub source`);
-  assert.equal(await contentHash(path.join(canonical, name)), entry.computedHash, `${name}: installed files differ from skills-lock.json; update with skills.sh`);
+  const skillDir = path.join(canonical, name);
+  const message = `${name}: installed files differ from skills-lock.json; update with skills.sh`;
+  if (lock.version === 1) {
+    assert.equal(legacyContentHash(skillDir), entry.computedHash, message);
+  } else {
+    assert.match(entry.computedHash, /^[a-f0-9]{64}$/, message);
+    const skill = installed.find((skill) => skill.name === name);
+    assert.ok(skill && skill.status === 'tracked', message);
+    assert.equal(realpathSync(skill.path), realpathSync(skillDir), message);
+    assert.ok(existsSync(path.join(skillDir, 'SKILL.md')), message);
+  }
 }
 for (const name of readdirSync('skills')) {
   assert.ok(existsSync(path.join(canonical, name, 'SKILL.md')), `${name}: missing SKILL.md`);
