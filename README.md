@@ -198,6 +198,7 @@ On the `development` VM, `/home/rmolinamir` itself is this repository's Git
 worktree. Verify `git remote get-url origin` before editing. Pull this checkout
 instead of maintaining a second clone at `projects/dotai`.
 
-Dependabot checks the root npm dependencies, including the pinned Skills CLI,
-every Monday at 08:35 UTC. Skill contents are checked separately by the existing
-Monday 08:17 UTC skills.sh workflow.
+Renovate checks npm dependencies (including the pinned Skills CLI) and GitHub
+Actions on Mondays (UTC). Major upgrades require approval in the Dependency
+Dashboard. Skill contents are checked separately by the existing Monday 08:17
+UTC skills.sh workflow.
