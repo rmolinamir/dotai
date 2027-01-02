@@ -1,28 +1,31 @@
 # Ignore everything in the home directory by default.
 /*
 !/.gitignore
+!/.gitattributes
 !/AGENTS.md
 !/README.md
-!/package.json
-!/package-lock.json
-!/skills-lock.json
+!/apm.yml
+!/apm.lock.yaml
+!/mise.toml
+!/renovate.json
 !/licenses/
 !/scripts/
 !/.github/
 /.github/*
 !/.github/workflows/
-!/.github/dependabot.yml
 
 # Shared sources of truth for all AI tools.
-!/skills/
+!/skills
 !/commands/
 # Claude Code syncs account-specific skills from claude.ai here through ~/.claude/skills.
-/skills/synced/
+/.agents/skills/synced/
 
-# Let the skills CLI use the shared source directory.
+apm_modules/
+
+# APM deploys only into the real shared skill directory.
 !/.agents/
 /.agents/*
-!/.agents/skills
+!/.agents/skills/
 !/.agents/.skill-lock.json
 
 # Skill updates use the project lockfile; the legacy global index stays for compatibility.

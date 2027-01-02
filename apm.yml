@@ -1,0 +1,12 @@
+name: dotai
+version: 0.0.0
+targets: [agent-skills]
+dependencies:
+  apm:
+    - danyuchn/asd-ste100-skill#d0840dcf1696a499e86b80a1f49af674b53f419c # master
+    - mattpocock/skills/skills/engineering/codebase-design#6634aff3416b6cd9cc6ac825ab68349096ff35eb # main
+    - vercel-labs/skills/skills/find-skills#cf40f6eb937e8ec9212250622e95d59b276f6802 # main
+    - mattpocock/skills/skills/productivity/grilling#6634aff3416b6cd9cc6ac825ab68349096ff35eb # main
+    - stablyai/orca/skills/orca-cli#v1.4.329
+    - stablyai/orca/skills/orchestration#v1.4.329
+    - mattpocock/skills/skills/engineering/tdd#6634aff3416b6cd9cc6ac825ab68349096ff35eb # main

@@ -4,7 +4,7 @@ Speak in plain, normal English. Sound like a helpful colleague, not a technical 
 
 ## Use the clarity skill
 
-Read the `asd-ste100` skill at `~/skills/asd-ste100/SKILL.md` when writing reports or other substantial explanations, especially when they risk becoming dense, overly technical, stiff, or ambiguous.
+Read the `asd-ste100` skill at `~/skills/asd-ste100-skill/SKILL.md` when writing reports or other substantial explanations, especially when they risk becoming dense, overly technical, stiff, or ambiguous.
 Keep its clarity principles in mind during everyday conversation without rereading it for every session or response.
 Use it as guidance, not a rigid checklist. Natural phrasing, contractions, and a friendly tone are welcome.
 Do not announce that you are applying the skill unless asked.

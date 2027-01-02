@@ -8,11 +8,13 @@ settings, credentials, sessions, caches, and Codex's built-in skills stay local.
 
 ```text
 AGENTS.md                     Shared agent instructions
-skills/                       Reusable skills and their supporting files
+skills/                       Compatibility symlink to .agents/skills/
+.agents/skills/                Canonical reusable skills
 commands/                     Explicit commands and custom prompt templates
-skills-lock.json              Project-local upstream sources and content hashes
-.github/workflows/            Scheduled skill updates
-package.json                  Pinned Skills CLI and npm shortcuts
+apm.yml                       Pinned upstream skill sources
+apm.lock.yaml                 Generated APM lockfile
+mise.toml                     APM tool version
+.github/workflows/            Skill validation
 ```
 
 The repository includes relative symlinks for a home-directory worktree. You can
@@ -21,8 +23,7 @@ as shown below.
 
 ## Set up another machine
 
-Requires macOS or Linux with symlink support, Git, and Node.js 22.20 or later.
-The workflow uses Node.js 24. Install the AI apps separately. Commands that inspect
+Requires macOS or Linux with symlink support, Git, and mise. Install the AI apps separately. Commands that inspect
 or create GitHub pull requests also need the [GitHub CLI](https://cli.github.com/)
 and `gh auth login`.
 
@@ -30,7 +31,9 @@ Clone the repository and install its CLI dependency:
 
 ```bash
 git clone https://github.com/rmolinamir/dotai.git "$HOME/dotai"
-npm --prefix "$HOME/dotai" ci
+cd "$HOME/dotai"
+mise install
+mise exec -- apm install --frozen
 ```
 
 Review `AGENTS.md` and the skills before using them. If a destination below already
@@ -85,7 +88,7 @@ updates, pull the checkout. Existing directory links expose the updated contents
 
 `AGENTS.md` asks agents to speak in plain English, explain code through short
 examples, and keep responses proportionate to the task. It points to the
-`asd-ste100` skill for reports and substantial explanations, using its clarity
+`asd-ste100` skill (deployed as `asd-ste100-skill/` by APM) for reports and substantial explanations, using its clarity
 principles without requiring a rigid technical-writing style.
 
 It also asks agents to bind development servers to a network interface, choose a
@@ -98,52 +101,25 @@ OpenCode's `AGENTS.md`.
 
 ## Manage skills
 
-Run these from the checkout:
+APM deploys only to the real `.agents/skills/` directory. `skills/`, Claude and
+OpenCode links expose those same files; Codex's individual skill links still
+resolve through `skills/`. Do not deploy APM to the other harness targets.
 
 ```bash
-npm run skills:list
-npm run skills:update
-npm run skills:add -- owner/repository --skill skill-name
+mise exec -- apm install --frozen
+mise exec -- apm deps list
+mise exec -- apm update
 ```
 
-The commands operate only inside this checkout. `.agents/skills` points to
-`skills/`; Codex and OpenCode discover that canonical directory, and Claude's
-skills directory points to the same files. Existing home-directory links can
-still expose these skills globally without making the install commands global.
+Review upstream instructions and supporting files, and commit the generated
+`apm.lock.yaml` and deployed files together. The old `.agents/.skill-lock.json`
+is a frozen compatibility index, not an active update mechanism. Codex's `.system`
+skills are outside APM's scope.
 
-`npm run skills:restore` reinstalls tracked upstream skills from their sources.
-The CLI's project lockfile records source paths and content hashes; it is not an
-immutable Git revision pin. Restoring/updating may fetch newer upstream content,
-so review the resulting skill and lockfile diff before committing.
-
-| Skill | Source |
-| --- | --- |
-| `find-skills` | [vercel-labs/skills](https://github.com/vercel-labs/skills) |
-| `asd-ste100` | [danyuchn/asd-ste100-skill](https://github.com/danyuchn/asd-ste100-skill) |
-| `codebase-design`, `grilling`, `tdd` | [mattpocock/skills](https://github.com/mattpocock/skills) |
-| `orca-cli`, `orchestration` | Official [Orca skills](https://github.com/stablyai/orca) |
-
-The Orca skills are discovery stubs that load version-matched guides from the
-running Orca CLI. Install Orca separately on the machine where agents execute
-(`orca-ide` on Linux outside Orca-managed terminals). These skills do not install
-or configure the server. Upstream license text is in `licenses/stablyai-orca.txt`.
-
-Skills for Atomly's self-hosted CI runners and Flux live in the private
-[atomly/development-ci](https://github.com/atomly/development-ci) repository as a
-project-local `development-ci` skill. They are not installed here.
-
-Commit skill changes together with `skills-lock.json`. The old
-`.agents/.skill-lock.json` is retained only for compatibility with existing home
-links; it is a frozen legacy index and is no longer used by repository maintenance.
-Its six existing entries were migrated using their installed contents, without
-updating those skill files. Authored skills do not list this repository as their
-own upstream in the project lockfile.
-
-The CLI is pinned in `package-lock.json` (1.10.1 at the time of writing). Since
-1.10 it writes version 2 lockfiles, which also pin each skill's upstream commit and
-use a different content hash. `scripts/validate-skills.mjs` checks version 2 with
-the CLI's own hash function and still accepts the current version 1 lockfile until
-the next `npm run skills:update` migrates it.
+For an existing home-directory checkout, back up any untracked files in `skills/`
+(including `skills/synced/`) outside the checkout before pulling the directory-to-link
+migration. Restore them under `.agents/skills/` only after verifying the new link.
+Never remove or overwrite local agent data to force a checkout.
 
 ## Commands and prompts
 
@@ -171,17 +147,8 @@ older mechanism; use skills for new portable workflows when appropriate.
 
 ## Automatic skill updates
 
-The **Update skills** workflow runs every Monday at 08:17 UTC and can also be
-started manually from GitHub Actions. It reads the tracked project lockfile and
-opens or updates a PR on `automation/update-skills` when skills change.
-
-The PR includes `skills/` and `skills-lock.json`. Review upstream changes
-before merging. Codex-managed `.system` skills are outside this process.
-
-For a fork, enable **Settings → Actions → General → Workflow permissions → Allow
-GitHub Actions to create and approve pull requests**. The workflow must be on the
-default branch for scheduled runs. GitHub may disable scheduled workflows in
-public repositories after 60 days without repository activity.
+Renovate follows the pinned upstream refs in `apm.yml` and refreshes the APM
+lockfile and deployed files. Review every skill update PR before merging.
 
 ## What stays local
 
@@ -198,7 +165,4 @@ On the `development` VM, `/home/rmolinamir` itself is this repository's Git
 worktree. Verify `git remote get-url origin` before editing. Pull this checkout
 instead of maintaining a second clone at `projects/dotai`.
 
-Renovate checks npm dependencies (including the pinned Skills CLI) and GitHub
-Actions on Mondays (UTC). Major upgrades require approval in the Dependency
-Dashboard. Skill contents are checked separately by the existing Monday 08:17
-UTC skills.sh workflow.
+Renovate checks APM dependencies, the mise tool and GitHub Actions on Mondays (UTC).

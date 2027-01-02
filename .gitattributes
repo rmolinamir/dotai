@@ -1,0 +1,30 @@
+# BEGIN apm generated files: /
+/.agents/skills/asd-ste100-skill/.claude-plugin/marketplace.json linguist-generated
+/.agents/skills/asd-ste100-skill/.claude-plugin/plugin.json linguist-generated
+/.agents/skills/asd-ste100-skill/LICENSE linguist-generated
+/.agents/skills/asd-ste100-skill/README.md linguist-generated
+/.agents/skills/asd-ste100-skill/SKILL.md linguist-generated
+/.agents/skills/asd-ste100-skill/examples/before-after.md linguist-generated
+/.agents/skills/asd-ste100-skill/examples/linter-edge-cases.md linguist-generated
+/.agents/skills/asd-ste100-skill/references/writing-rules.md linguist-generated
+/.agents/skills/asd-ste100-skill/scripts/ste-lint.py linguist-generated
+/.agents/skills/codebase-design/DEEPENING.md linguist-generated
+/.agents/skills/codebase-design/DESIGN-IT-TWICE.md linguist-generated
+/.agents/skills/codebase-design/LICENSE linguist-generated
+/.agents/skills/codebase-design/SKILL.md linguist-generated
+/.agents/skills/codebase-design/agents/openai.yaml linguist-generated
+/.agents/skills/find-skills/LICENSE linguist-generated
+/.agents/skills/find-skills/SKILL.md linguist-generated
+/.agents/skills/grilling/LICENSE linguist-generated
+/.agents/skills/grilling/SKILL.md linguist-generated
+/.agents/skills/grilling/agents/openai.yaml linguist-generated
+/.agents/skills/orca-cli/LICENSE linguist-generated
+/.agents/skills/orca-cli/SKILL.md linguist-generated
+/.agents/skills/orchestration/LICENSE linguist-generated
+/.agents/skills/orchestration/SKILL.md linguist-generated
+/.agents/skills/tdd/LICENSE linguist-generated
+/.agents/skills/tdd/SKILL.md linguist-generated
+/.agents/skills/tdd/agents/openai.yaml linguist-generated
+/.agents/skills/tdd/mocking.md linguist-generated
+/.agents/skills/tdd/tests.md linguist-generated
+# END apm generated files: /
