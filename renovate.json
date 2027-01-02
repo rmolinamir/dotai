@@ -5,8 +5,9 @@
   ],
   "configMigration": true,
   "enabledManagers": [
-    "npm",
-    "github-actions"
+    "apm",
+    "github-actions",
+    "mise"
   ],
   "timezone": "Etc/UTC",
   "schedule": [
@@ -23,15 +24,13 @@
   "packageRules": [
     {
       "matchManagers": [
-        "npm"
+        "apm"
       ],
-      "matchUpdateTypes": [
-        "minor",
-        "patch",
-        "pin",
-        "digest"
-      ],
-      "groupName": "npm dependencies"
+      "groupName": "upstream skills",
+      "pinDigests": true,
+      "prBodyNotes": [
+        "Review the actual skill instructions and supporting files before merging."
+      ]
     },
     {
       "matchManagers": [

@@ -2,30 +2,8 @@ name: Validate skills
 
 on:
   pull_request:
-    paths:
-      - skills/**
-      - skills-lock.json
-      - package.json
-      - package-lock.json
-      - scripts/validate-skills.mjs
-      - .agents/**
-      - .claude/skills
-      - .codex/skills/**
-      - .github/workflows/validate-skills.yml
-      - .github/workflows/update-skills.yml
   push:
     branches: [main]
-    paths:
-      - skills/**
-      - skills-lock.json
-      - package.json
-      - package-lock.json
-      - scripts/validate-skills.mjs
-      - .agents/**
-      - .claude/skills
-      - .codex/skills/**
-      - .github/workflows/validate-skills.yml
-      - .github/workflows/update-skills.yml
 
 permissions:
   contents: read
@@ -33,12 +11,42 @@ permissions:
 jobs:
   validate:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: actions/setup-node@v7.1.0
         with:
-          node-version: '24'
-          cache: npm
-      - run: npm ci --ignore-scripts
-      - run: npm run skills:validate
+          persist-credentials: false
+      - uses: jdx/mise-action@v5.9.0
+        with:
+          version: '2026.12.23'
+      - name: Check canonical links
+        run: bash scripts/validate-skills.sh
+      - name: Generate initial lock in isolated CI checkout
+        if: ${{ hashFiles('apm.lock.yaml') == '' }}
+        run: |
+          # Bootstrap only on this disposable runner. Existing files in a real
+          # home-directory checkout must never be removed by this workflow.
+          for skill in asd-ste100 codebase-design find-skills grilling orca-cli orchestration tdd; do
+            mv ".agents/skills/$skill" "$RUNNER_TEMP/$skill"
+          done
+          apm install --no-frozen
+          bash scripts/validate-skills.sh
+          test -s apm.lock.yaml
+          git diff --stat
+          git diff -- .agents/skills
+      - uses: actions/upload-artifact@v7.0.2
+        if: ${{ hashFiles('apm.lock.yaml') != '' }}
+        with:
+          name: apm-generated
+          path: |
+            apm.lock.yaml
+            .agents/skills/
+          include-hidden-files: true
+          if-no-files-found: error
+      - name: Require committed lock and reproducible files
+        run: |
+          git ls-files --error-unmatch apm.lock.yaml
+          apm install --frozen
+          git diff --exit-code -- apm.yml apm.lock.yaml .agents/skills
+          test -z "$(git ls-files --others --exclude-standard -- .agents/skills)"
+          bash scripts/validate-skills.sh
