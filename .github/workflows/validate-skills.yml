@@ -26,27 +26,33 @@ jobs:
         run: |
           # Bootstrap only on this disposable runner. Existing files in a real
           # home-directory checkout must never be removed by this workflow.
-          for skill in asd-ste100 codebase-design find-skills grilling orca-cli orchestration tdd; do
+          for skill in asd-ste100-skill codebase-design find-skills grilling orca-cli orchestration tdd; do
             mv ".agents/skills/$skill" "$RUNNER_TEMP/$skill"
           done
           apm install --no-frozen
-          bash scripts/validate-skills.sh
           test -s apm.lock.yaml
+          git add -N -- apm.lock.yaml .agents/skills/ .gitignore .gitattributes
           git diff --stat
-          git diff -- .agents/skills
+          git diff --binary --no-ext-diff -- apm.lock.yaml .agents/skills/ .gitignore .gitattributes > "$RUNNER_TEMP/apm-generated.patch"
+          cat "$RUNNER_TEMP/apm-generated.patch"
+          find .agents/skills -maxdepth 2 -name SKILL.md -print | sort
+          bash scripts/validate-skills.sh
       - uses: actions/upload-artifact@v7.0.2
-        if: ${{ hashFiles('apm.lock.yaml') != '' }}
+        if: ${{ always() && hashFiles('apm.lock.yaml') != '' }}
         with:
           name: apm-generated
           path: |
             apm.lock.yaml
             .agents/skills/
+            .gitignore
+            .gitattributes
+            ${{ runner.temp }}/apm-generated.patch
           include-hidden-files: true
           if-no-files-found: error
       - name: Require committed lock and reproducible files
         run: |
-          git ls-files --error-unmatch apm.lock.yaml
+          git cat-file -e HEAD:apm.lock.yaml || { echo 'Commit the generated APM lockfile and deployed files before merging.' >&2; exit 1; }
           apm install --frozen
-          git diff --exit-code -- apm.yml apm.lock.yaml .agents/skills
+          git diff --exit-code -- apm.yml apm.lock.yaml .agents/skills .gitignore .gitattributes
           test -z "$(git ls-files --others --exclude-standard -- .agents/skills)"
           bash scripts/validate-skills.sh

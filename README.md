@@ -88,7 +88,7 @@ updates, pull the checkout. Existing directory links expose the updated contents
 
 `AGENTS.md` asks agents to speak in plain English, explain code through short
 examples, and keep responses proportionate to the task. It points to the
-`asd-ste100` skill for reports and substantial explanations, using its clarity
+`asd-ste100` skill (deployed as `asd-ste100-skill/` by APM) for reports and substantial explanations, using its clarity
 principles without requiring a rigid technical-writing style.
 
 It also asks agents to bind development servers to a network interface, choose a

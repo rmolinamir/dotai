@@ -33,6 +33,17 @@
       ]
     },
     {
+      "description": "Use stable desktop release tags for Orca; APM commit reachability verification timed out for this repository.",
+      "matchManagers": [
+        "apm"
+      ],
+      "matchPackageNames": [
+        "stablyai/orca"
+      ],
+      "pinDigests": false,
+      "allowedVersions": "/^v\\d+\\.\\d+\\.\\d+$/"
+    },
+    {
       "matchManagers": [
         "github-actions"
       ],

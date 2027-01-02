@@ -1,6 +1,7 @@
 # Ignore everything in the home directory by default.
 /*
 !/.gitignore
+!/.gitattributes
 !/AGENTS.md
 !/README.md
 !/apm.yml
@@ -18,6 +19,8 @@
 !/commands/
 # Claude Code syncs account-specific skills from claude.ai here through ~/.claude/skills.
 /.agents/skills/synced/
+
+apm_modules/
 
 # APM deploys only into the real shared skill directory.
 !/.agents/
