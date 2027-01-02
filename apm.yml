@@ -7,6 +7,6 @@ dependencies:
     - mattpocock/skills/skills/engineering/codebase-design#6634aff3416b6cd9cc6ac825ab68349096ff35eb # main
     - vercel-labs/skills/skills/find-skills#cf40f6eb937e8ec9212250622e95d59b276f6802 # main
     - mattpocock/skills/skills/productivity/grilling#6634aff3416b6cd9cc6ac825ab68349096ff35eb # main
-    - stablyai/orca/skills/orca-cli#7747924d1ac8026a9f3982222f390baf341fd367 # main
-    - stablyai/orca/skills/orchestration#7747924d1ac8026a9f3982222f390baf341fd367 # main
+    - stablyai/orca/skills/orca-cli#v1.4.329
+    - stablyai/orca/skills/orchestration#v1.4.329
     - mattpocock/skills/skills/engineering/tdd#6634aff3416b6cd9cc6ac825ab68349096ff35eb # main
